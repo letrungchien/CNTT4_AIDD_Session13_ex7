@@ -15,11 +15,6 @@ export default function MyBookingsView() {
     [statusFilter, loading],
   );
 
-  const handleDelete = async (bookingId) => {
-    await fetch(`/api/bookings/${bookingId}`, {method: 'DELETE'});
-    await loadBookings();
-  };
-
   const loadBookings = useCallback(async () => {
     setLoading(true);
     setError('');
@@ -105,13 +100,6 @@ export default function MyBookingsView() {
                   </span>
                   {booking.seriesId && <span className="series-badge">Lặp hằng tuần</span>}
                 </div>
-                {!isBooked && (
-                  <div className="card-actions">
-                    <button type="button" className="btn-secondary" onClick={() => handleDelete(booking.id)}>
-                      Xóa
-                    </button>
-                  </div>
-                )}
                 {isBooked && (
                   <div className="card-actions">
                     <button
