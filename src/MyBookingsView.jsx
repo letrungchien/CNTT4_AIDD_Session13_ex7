@@ -12,7 +12,7 @@ export default function MyBookingsView() {
 
   const visibleBookings = useMemo(
     () => bookings.filter((booking) => statusFilter === 'all' || booking.status === statusFilter),
-    [statusFilter, loading],
+    [bookings, statusFilter],
   );
 
   const loadBookings = useCallback(async () => {
